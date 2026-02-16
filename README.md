@@ -7,7 +7,7 @@ Ensure you have [Node.js](https://nodejs.org/) installed on your machine.
 Clone the repository and install the dependencies:
 ```bash
 git clone https://github.com/theSpectr06/AgriAlert.git
-cd app
+cd AgriAlert
 npm install
 ```
 
