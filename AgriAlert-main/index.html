@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriAlert - Early Warning System</title>
+  <script src="https://unpkg.com/i18next/dist/umd/i18next.min.js"></script>
+  <div class="language-controls">
+    <button onclick="applyLanguage('en')">English</button>
+    <button onclick="applyLanguage('ml')">മലയാളം</button>
+  </div>
+  <style>
+    /* Makes Malayalam easier to read */
+    [lang="ml"] {
+      line-height: 1.8;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx">
+    async function applyLanguage(lang) {
+      try {
+        // 1. Fetch the JSON file (en.json or ml.json)
+        const response = await fetch(`./lang/${lang}.json`);
+
+        // Handle case where file might be missing
+        if (!response.ok) throw new Error("Translation file not found");
+
+        const translations = await response.json();
+
+        // 2. Find all elements that have a 'data-key' attribute
+        document.querySelectorAll('[data-key]').forEach(element => {
+          const key = element.getAttribute('data-key');
+
+          // 3. Replace the text if the key exists in our JSON
+          if (translations[key]) {
+            element.innerText = translations[key];
+          }
+        });
+
+        // 4. Save preference to the browser so it persists on refresh
+        localStorage.setItem('selectedLanguage', lang);
+
+        // 5. Optional: Change page direction/font for Malayalam
+        document.documentElement.lang = lang;
+
+      } catch (error) {
+        console.error("Error loading translations:", error);
+      }
+    }
+
+    // 6. Automatically load the saved language when the page opens
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+      if (savedLang !== 'en') {
+        applyLanguage(savedLang);
+      }
+    });
+
+  </script>
+
+
+
+</body>
+
+</html>
